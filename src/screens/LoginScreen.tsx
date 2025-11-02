@@ -31,15 +31,18 @@ const LoginScreen = ({ navigation }: any) => {
       if (email === 'user@example.com' && password === 'password') {
         // Store user data
         await AsyncStorage.setItem('userToken', 'dummy-token');
-        await AsyncStorage.setItem('userData', JSON.stringify({
-          id: '1',
-          name: 'John Doe',
-          email: email,
-          certificates: [
-            { id: '1', name: 'Certificate 1', date: '2025-01-01' },
-            { id: '2', name: 'Certificate 2', date: '2025-06-01' },
-          ],
-        }));
+        await AsyncStorage.setItem(
+          'userData',
+          JSON.stringify({
+            id: '1',
+            name: 'John Doe',
+            email: email,
+            certificates: [
+              { id: '1', name: 'Certificate 1', date: '2025-01-01' },
+              { id: '2', name: 'Certificate 2', date: '2025-06-01' },
+            ],
+          }),
+        );
         navigation.replace('MainApp');
       } else {
         Alert.alert('Error', 'Invalid credentials');

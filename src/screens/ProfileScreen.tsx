@@ -13,6 +13,7 @@ import QRCode from 'react-native-qrcode-svg';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { theme } from '../utils/theme';
+import QRCodeStyled from 'react-native-qrcode-styled';
 
 const { width } = Dimensions.get('window');
 
@@ -192,12 +193,37 @@ const ProfileScreen = () => {
             style={styles.modal}
           >
             <View style={styles.modalContent}>
-              <Text style={styles.modalTitle}>My QR ID</Text>
+              <Text style={styles.modalTitle}>PSP ID</Text>
               <View style={styles.qrContainer}>
-                <QRCode
-                  value={userData.id}
-                  size={200}
-                  color={theme.colors.primary}
+                <QRCodeStyled
+                  data={`{"id": ${userData.id}, "uniqueID": ddsada}`}
+                  style={styles.svg}
+                  padding={20}
+                  pieceBorderRadius={'50%'}
+                  gradient={{
+                    type: 'radial',
+                    options: {
+                      center: [0.5, 0.5],
+                      radius: [1, 1],
+                      colors: ['#acb803ff', '#03692aff'],
+                      locations: [0, 1],
+                    },
+                  }}
+                  outerEyesOptions={{
+                    topLeft: {
+                      borderRadius: ['40%', '40%', 0, '40%'],
+                    },
+                    topRight: {
+                      borderRadius: ['40%', '40%', '40%'],
+                    },
+                    bottomLeft: {
+                      borderRadius: ['40%', 0, '40%', '40%'],
+                    },
+                  }}
+                  innerEyesOptions={{
+                    borderRadius: '50%',
+                    scale: 0.85,
+                  }}
                 />
               </View>
               <TouchableOpacity
@@ -215,6 +241,11 @@ const ProfileScreen = () => {
 };
 
 const styles = StyleSheet.create({
+  svg: {
+    backgroundColor: 'white',
+    borderRadius: 16,
+    overflow: 'hidden',
+  },
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
