@@ -196,7 +196,7 @@ const ProfileScreen = () => {
               <Text style={styles.modalTitle}>PSP ID</Text>
               <View style={styles.qrContainer}>
                 <QRCodeStyled
-                  data={`{"id": ${userData.id}, "uniqueID": ddsada}`}
+                  data={`{"id": ${userData.id}, "uniqueID": ${userData.uniqueId}}`}
                   style={styles.svg}
                   padding={20}
                   pieceBorderRadius={'50%'}

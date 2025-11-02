@@ -9,10 +9,12 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { theme } from '../utils/theme';
+import { getUniqueId, getManufacturer } from 'react-native-device-info';
 
 const LoginScreen = ({ navigation }: any) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [uniqueId, setUniqueId] = useState('');
 
   const handleLogin = async () => {
     // Basic validation
@@ -41,6 +43,7 @@ const LoginScreen = ({ navigation }: any) => {
               { id: '1', name: 'Certificate 1', date: '2025-01-01' },
               { id: '2', name: 'Certificate 2', date: '2025-06-01' },
             ],
+            uniqueId,
           }),
         );
         navigation.replace('MainApp');
@@ -51,6 +54,12 @@ const LoginScreen = ({ navigation }: any) => {
       Alert.alert('Error', 'An error occurred during login');
     }
   };
+
+  const handleGetUniqueId = async () => {
+    const id = await getUniqueId();
+    setUniqueId(id);
+  };
+  handleGetUniqueId();
 
   return (
     <View style={styles.container}>
