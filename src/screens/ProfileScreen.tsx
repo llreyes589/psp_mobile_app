@@ -14,6 +14,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
 import { theme } from '../utils/theme';
 import QRCodeStyled from 'react-native-qrcode-styled';
+import { CaptureProtection } from 'react-native-capture-protection';
 
 const { width } = Dimensions.get('window');
 
@@ -26,6 +27,13 @@ const ProfileScreen = () => {
 
   useEffect(() => {
     loadUserData();
+  }, []);
+
+  useEffect(() => {
+    CaptureProtection.prevent(); // Prevents screenshots and screen recording
+    return () => {
+      CaptureProtection.allow(); // Allows capture when component unmounts
+    };
   }, []);
 
   const loadUserData = async () => {
